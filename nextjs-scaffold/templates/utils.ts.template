@@ -1,0 +1,15 @@
+// Template: src/lib/utils.ts
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+// Adjust currency based on site-plan.md location:
+// - Philippines: return `₱${amount.toLocaleString()}`;
+// - US: Intl.NumberFormat USD
+// - EU: Intl.NumberFormat EUR
+export function formatCurrency(amount: number): string {
+  return `₱${amount.toLocaleString()}`;
+}

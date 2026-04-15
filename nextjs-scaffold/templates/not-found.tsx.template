@@ -1,0 +1,25 @@
+// Template: src/app/not-found.tsx
+// A 404 page that doesn't suck. Customize copy per brand voice.
+
+import Link from "next/link";
+import { Container } from "@/components/ui/Container";
+
+export default function NotFound() {
+  return (
+    <Container className="py-32 text-center">
+      <p className="text-xs uppercase tracking-[0.3em] text-gold mb-4">Error 404</p>
+      <h1 className="font-serif text-5xl md:text-6xl text-charcoal mb-6">
+        This page wandered off
+      </h1>
+      <p className="text-charcoal-light max-w-md mx-auto mb-10">
+        The page you tried to reach does not exist, or has moved. Use the menu above to get back on track.
+      </p>
+      <Link
+        href="/"
+        className="inline-block border border-gold text-gold hover:bg-gold hover:text-white px-8 py-3 text-xs uppercase tracking-widest transition-colors"
+      >
+        Return Home
+      </Link>
+    </Container>
+  );
+}

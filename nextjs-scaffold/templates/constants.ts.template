@@ -1,0 +1,54 @@
+// Template: src/lib/constants.ts
+// Fill in the placeholders marked with <...>
+
+import { NavLink } from "@/types";
+
+export const SITE_NAME = "<Business Name>";
+export const SITE_TAGLINE = "<Short tagline>";
+export const SITE_DESCRIPTION =
+  "<One-sentence SEO description - what the business is, where it is, who it serves>";
+
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://<placeholder>.vercel.app";
+
+export const SITE_KEYWORDS = [
+  "<keyword 1>",
+  "<keyword 2>",
+  // Populate from seo-complete skill
+];
+
+export const NAV_LINKS: NavLink[] = [
+  { label: "Home", href: "/" },
+  // Populate based on site-plan.md pages
+];
+
+export const CONTACT_INFO = {
+  address: "<Full address>",
+  addressLocality: "<City>",
+  addressRegion: "<State/Province>",
+  postalCode: "<Zip>",
+  country: "<Country code, e.g. PH, US>",
+  phone: "<Landline>",
+  mobile: "<Mobile>",
+  email: "<contact@example.com>",
+  latitude: 0,
+  longitude: 0,
+  hours: {
+    restaurant: "<e.g. Mon-Sun: 10:00 AM - 10:00 PM>",
+    events: "<e.g. By Reservation>",
+  },
+};
+
+export const SOCIAL_LINKS = {
+  facebook: "<url>",
+  instagram: "<url>",
+};
+
+// Website developer credit - shows in footer
+export const DEVELOPER = {
+  name: "<Your name>",
+  tagline: "Looking to build a website like this for your business?",
+  cta: "Get in touch",
+  email: "<your@email.com>",
+  mailto: "mailto:<your@email.com>?subject=Website Inquiry",
+};

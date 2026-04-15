@@ -1,0 +1,95 @@
+/*
+ * Template: globals.css for Next.js 16 + Tailwind v4
+ *
+ * Replace palette values in @theme inline with the colors from
+ * design-system-builder output. Do NOT remove the force-overrides
+ * at the bottom - they are required because @theme alone does not
+ * reliably override Tailwind's default .font-* utilities.
+ */
+
+@import "tailwindcss";
+
+@theme inline {
+  /* Colors - REPLACE with palette from design-system-builder */
+  --color-cream: #FDF8F0;
+  --color-cream-dark: #F5EDE3;
+  --color-gold: #C9A96E;
+  --color-gold-dark: #B8860B;
+  --color-charcoal: #2C2418;
+  --color-charcoal-light: #4A3728;
+  --color-taupe: #D4C5B2;
+  --color-taupe-light: #E8DED1;
+
+  /* Fonts - REPLACE with fonts from design-system-builder */
+  --font-serif: var(--font-bodoni), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-script: var(--font-dancing), cursive;
+
+  /* Animations */
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-slide-up: slide-up 0.6s ease-out forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: var(--color-gold);
+  color: white;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-cream-dark); }
+::-webkit-scrollbar-thumb { background: var(--color-taupe); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * CRITICAL - Force font utility overrides.
+ * Tailwind v4 @theme inline does NOT reliably override .font-* utilities.
+ * These !important rules are required or your custom fonts won't apply.
+ */
+.font-serif {
+  font-family: var(--font-bodoni), "Didot", Georgia, serif !important;
+  font-optical-sizing: auto;
+}
+
+.font-script {
+  font-family: var(--font-dancing), cursive !important;
+}
+
+.font-sans {
+  font-family: var(--font-inter), system-ui, sans-serif !important;
+}
+
+/* Typography polish */
+h1.font-serif, h2.font-serif, h3.font-serif {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}

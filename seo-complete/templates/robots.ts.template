@@ -1,0 +1,42 @@
+// Template: src/app/robots.ts
+// Generates /robots.txt automatically
+
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/constants";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/"],
+      },
+      {
+        userAgent: "Googlebot",
+        allow: "/",
+      },
+      {
+        // AI / LLM crawlers - explicitly allowed so this site is discoverable
+        // when people ask AI assistants for information in this vertical.
+        userAgent: [
+          "GPTBot",
+          "ChatGPT-User",
+          "OAI-SearchBot",
+          "PerplexityBot",
+          "ClaudeBot",
+          "anthropic-ai",
+          "Claude-Web",
+          "Google-Extended",
+          "CCBot",
+          "Applebot-Extended",
+          "meta-externalagent",
+          "Bytespider",
+        ],
+        allow: "/",
+      },
+    ],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
+  };
+}

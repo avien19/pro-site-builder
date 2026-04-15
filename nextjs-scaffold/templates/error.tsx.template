@@ -1,0 +1,40 @@
+// Template: src/app/error.tsx
+"use client";
+
+import { useEffect } from "react";
+import { Container } from "@/components/ui/Container";
+
+export default function ErrorBoundary({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    // Log to your error tracking service (Sentry, etc.)
+    console.error(error);
+  }, [error]);
+
+  return (
+    <Container className="py-32 text-center">
+      <p className="text-xs uppercase tracking-[0.3em] text-gold mb-4">
+        Something broke
+      </p>
+      <h1 className="font-serif text-4xl md:text-5xl text-charcoal mb-6">
+        We hit a snag
+      </h1>
+      <p className="text-charcoal-light max-w-md mx-auto mb-10">
+        Our team has been notified. You can try again, or head back home and retrace your steps.
+      </p>
+      <div className="flex items-center justify-center gap-4">
+        <button
+          onClick={reset}
+          className="bg-gold text-white hover:bg-gold-dark px-8 py-3 text-xs uppercase tracking-widest transition-colors"
+        >
+          Try again
+        </button>
+      </div>
+    </Container>
+  );
+}

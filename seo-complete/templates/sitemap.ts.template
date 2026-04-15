@@ -1,0 +1,27 @@
+// Template: src/app/sitemap.ts
+// Generates /sitemap.xml automatically
+
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/constants";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+
+  // Adjust pages list based on what's actually in the site
+  const pages = [
+    { path: "", priority: 1.0, changeFrequency: "weekly" as const },
+    { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/restaurant", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/events", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/gallery", priority: 0.7, changeFrequency: "weekly" as const },
+    { path: "/booking", priority: 0.95, changeFrequency: "monthly" as const },
+    { path: "/contact", priority: 0.8, changeFrequency: "monthly" as const },
+  ];
+
+  return pages.map(({ path, priority, changeFrequency }) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified,
+    changeFrequency,
+    priority,
+  }));
+}
